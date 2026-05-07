@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Optional: set API base if you open this HTML from Live Server / another port (default is auto-detected). -->
+    <meta name="novaquest-api-base" content="">
+    <title>NovaQuest AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="auth" class="auth-screen" aria-labelledby="auth-title">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <div class="brand-mark">N</div>
+                <div>
+                    <span>NovaQuest</span>
+                    <strong>AI Workspace</strong>
+                </div>
+            </div>
+
+            <div class="auth-panel active-auth-panel" id="login-panel">
+                <div class="auth-heading">
+                    <p class="eyebrow">Welcome back</p>
+                    <h1 id="auth-title">Log in to NovaQuest</h1>
+                    <p>Continue your learning session with a focused, adaptive workspace.</p>
+                </div>
+
+                <form class="auth-form" id="login-form" novalidate>
+                    <div class="field-group">
+                        <label for="login-email">Email</label>
+                        <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="login-password">Password</label>
+                        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+                    </div>
+
+                    <div class="auth-options">
+                        <label class="checkbox-label" for="remember-me">
+                            <input id="remember-me" type="checkbox">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" data-forgot-password aria-label="Forgot password">Forgot password?</a>
+                    </div>
+
+                    <p class="auth-error" id="login-error" role="alert" aria-live="polite"></p>
+                    <button class="primary-button auth-submit" type="submit">Log in</button>
+                </form>
+
+                <p class="auth-switch">
+                    New to NovaQuest?
+                    <button type="button" data-auth-switch="signup-panel">Create an account</button>
+                </p>
+                <p class="auth-switch">
+                    <button type="button" class="ghost-link" id="continue-guest">Explore without an account</button>
+                </p>
+            </div>
+
+            <div class="auth-panel" id="signup-panel" hidden>
+                <div class="auth-heading">
+                    <p class="eyebrow">Start fresh</p>
+                    <h1>Create your account</h1>
+                    <p>Set up a workspace that keeps lessons organized, personal, and momentum-friendly.</p>
+                </div>
+
+                <form class="auth-form" id="signup-form" novalidate>
+                    <div class="field-group">
+                        <label for="signup-name">Name</label>
+                        <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="Your name">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="signup-email">Email</label>
+                        <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="signup-password">Password</label>
+                        <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="Create a password">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="signup-confirm-password">Confirm Password</label>
+                        <input id="signup-confirm-password" name="confirm-password" type="password" autocomplete="new-password" placeholder="Confirm your password">
+                    </div>
+
+                    <p class="auth-error" id="signup-error" role="alert" aria-live="polite"></p>
+                    <button class="primary-button auth-submit" type="submit">Sign up</button>
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <button type="button" data-auth-switch="login-panel">Log in</button>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div id="app" hidden>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">N</div>
+                <div>
+                    <span>NovaQuest</span>
+                    <strong>AI Workspace</strong>
+                </div>
+            </div>
+
+            <nav class="side-menu" aria-label="Main navigation">
+                <button class="nav-item active" type="button" data-section="dashboard-section" data-title="Dashboard" data-tooltip="Overview">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"></rect><rect x="13" y="4" width="7" height="7"></rect><rect x="4" y="13" width="7" height="7"></rect><rect x="13" y="13" width="7" height="7"></rect></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" type="button" data-section="lore-section" data-title="Lore Learning" data-tooltip="Story explanations">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H20v16H7.5A2.5 2.5 0 0 0 5 21V5.5Z"></path><path d="M5 5.5V21"></path></svg>
+                    <span>Lore Learning</span>
+                </button>
+                <button class="nav-item" type="button" data-section="boss-battle-section" data-title="Boss Battle" data-tooltip="Socratic practice">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"></path></svg>
+                    <span>Boss Battle</span>
+                </button>
+                <button class="nav-item" type="button" data-section="micro-quests-section" data-title="Micro-Quests" data-tooltip="Task breakdown">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14"></path><path d="M5 12h14"></path><path d="M5 17h10"></path></svg>
+                    <span>Micro-Quests</span>
+                </button>
+                <button class="nav-item" type="button" data-section="duo-section" data-title="Duo Match" data-tooltip="Partner matches">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"></path><path d="M16 12a3 3 0 1 0 0-6"></path><path d="M3 21a5 5 0 0 1 10 0"></path><path d="M14 18a4 4 0 0 1 7 3"></path></svg>
+                    <span>Duo Match</span>
+                </button>
+            </nav>
+        </aside>
+
+        <div class="page">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow" id="section-kicker">Dashboard</p>
+                    <h1>NovaQuest AI</h1>
+                </div>
+
+                <div class="profile">
+                    <button class="secondary-button auth-topbar-button" type="button" data-auth-entry data-tooltip="Open authentication">Login / Sign up</button>
+                    <div class="profile-copy">
+                        <span>Vageesha</span>
+                        <small>Level 12</small>
+                    </div>
+                    <div class="avatar" aria-label="User profile">VY</div>
+                    <button class="logout-button" id="logout-button" type="button" data-tooltip="Log out" aria-label="Log out">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="app-section active-section" id="dashboard-section">
+                    <div class="section-header">
+                        <div>
+                            <p class="eyebrow">Today</p>
+                            <h2>Learning dashboard</h2>
+                            <p>Track progress, choose a learning mode, and keep each study session focused.</p>
+                        </div>
+                        <div class="section-actions">
+                            <button class="secondary-button" type="button" data-auth-entry data-tooltip="Open authentication">Login / Sign up</button>
+                            <button class="primary-button" type="button" data-open-section="micro-quests-section" data-tooltip="Open Micro-Quests">Start a quest</button>
+                        </div>
+                    </div>
+
+                    <div class="learning-state">
+                        <article class="card focus-card">
+                            <div>
+                                <p class="eyebrow">Today's Focus</p>
+                                <h3>Your learning state is steady</h3>
+                                <p>Energy and completion trends suggest a good window for one focused challenge and a short review.</p>
+                            </div>
+                            <div class="circle-stat" style="--value: 87;">
+                                <span>87%</span>
+                                <small>focus</small>
+                            </div>
+                        </article>
+
+                        <article class="card compact-card">
+                            <p class="eyebrow">Streak</p>
+                            <strong>7 days</strong>
+                            <p>Consistent study rhythm.</p>
+                            <div class="mini-dots" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                        </article>
+
+                        <article class="card empty-state">
+                            <p class="eyebrow">Queue</p>
+                            <strong>No quests yet</strong>
+                            <p>Your next generated quest will appear here.</p>
+                            <div class="skeleton-row" aria-hidden="true"></div>
+                        </article>
+                    </div>
+
+                    <div class="stats-grid" aria-label="Progress summary">
+                        <article class="card stat-card">
+                            <span>Focus score</span>
+                            <strong>87%</strong>
+                            <p>Steady attention across recent sessions.</p>
+                        </article>
+                        <article class="card stat-card">
+                            <span>Quests done</span>
+                            <strong>24</strong>
+                            <p>Completed this week.</p>
+                        </article>
+                        <article class="card stat-card">
+                            <span>Boss rank</span>
+                            <strong>A-</strong>
+                            <p>Ready for a reasoning rematch.</p>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <article class="card">
+                            <div class="card-header">
+                                <div>
+                                    <p class="eyebrow">Active path</p>
+                                    <h3>Lore Learning</h3>
+                                </div>
+                                <span class="pill">68%</span>
+                            </div>
+                            <p>Continue the current chapter and finish two short checkpoints.</p>
+                            <div class="progress-bar" aria-label="Lore Learning progress">
+                                <span style="width: 68%;"></span>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="card-header">
+                                <div>
+                                    <p class="eyebrow">Next up</p>
+                                    <h3>Socratic Boss Battle</h3>
+                                </div>
+                                <span class="pill subtle">15 min</span>
+                            </div>
+                            <p>Practice one hard concept with guided questions and immediate feedback.</p>
+                            <button class="secondary-button" type="button" data-open-section="boss-battle-section">Open battle</button>
+                        </article>
+                    </div>
+
+                    <section class="module-overview" aria-labelledby="modules-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="eyebrow">Modules</p>
+                                <h3 id="modules-title">Choose a learning mode</h3>
+                            </div>
+                        </div>
+
+                        <div class="feature-grid">
+                            <article class="card feature-card interactive-panel">
+                                <div class="feature-top">
+                                    <span class="feature-icon">LL</span>
+                                    <span class="panel-illustration book-lines" aria-hidden="true"></span>
+                                </div>
+                                <h4>Lore-Based Learning</h4>
+                                <p>Generate a clear explanation around your selected interest.</p>
+                                <button class="text-button" type="button" data-open-section="lore-section" data-tooltip="Create explanation">Continue</button>
+                            </article>
+                            <article class="card feature-card interactive-panel">
+                                <div class="feature-top">
+                                    <span class="feature-icon">SB</span>
+                                    <span class="panel-illustration shield-lines" aria-hidden="true"></span>
+                                </div>
+                                <h4>Socratic Boss Battle</h4>
+                                <p>Answer a question and reduce boss health with each attempt.</p>
+                                <button class="text-button" type="button" data-open-section="boss-battle-section" data-tooltip="Start practice">Enter battle</button>
+                            </article>
+                            <article class="card feature-card interactive-panel">
+                                <div class="feature-top">
+                                    <span class="feature-icon">MQ</span>
+                                    <span class="panel-illustration list-lines" aria-hidden="true"></span>
+                                </div>
+                                <h4>Micro-Quests</h4>
+                                <p>Break a topic into small tasks with visible completion.</p>
+                                <button class="text-button" type="button" data-open-section="micro-quests-section" data-tooltip="Open checklist">Start sprint</button>
+                            </article>
+                            <article class="card feature-card interactive-panel">
+                                <div class="feature-top">
+                                    <span class="feature-icon">DM</span>
+                                    <span class="panel-illustration duo-lines" aria-hidden="true"></span>
+                                </div>
+                                <h4>Duo Matchmaking</h4>
+                                <p>Review partner matches based on skills and compatibility.</p>
+                                <button class="text-button" type="button" data-open-section="duo-section" data-tooltip="View matches">Find partner</button>
+                            </article>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="app-section" id="lore-section" hidden>
+                    <div class="section-header">
+                        <div>
+                            <p class="eyebrow">Lore Learning</p>
+                            <h2>Explain topics through familiar interests</h2>
+                            <p>Select an interest, add a topic, and generate a detailed lore explanation with examples and self-checks.</p>
+                        </div>
+                    </div>
+
+                    <div class="content-grid">
+                        <form class="card form-card">
+                            <label for="interest-select">Interest</label>
+                            <input id="interest-select" type="text" placeholder="e.g. cooking, space exploration">
+
+                            <label for="topic-input">Topic</label>
+                            <input id="topic-input" type="text" placeholder="e.g. photosynthesis">
+
+                            <button class="primary-button" id="explain-button" type="button">Generate explanation</button>
+                        </form>
+
+                        <article class="card output-card">
+                            <p class="eyebrow">Output</p>
+                            <div id="lore-output">Your explanation will appear here.</div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="app-section" id="boss-battle-section" hidden>
+                    <div class="section-header">
+                        <div>
+                            <p class="eyebrow">Boss Battle</p>
+                            <h2>Socratic duel on your topic</h2>
+                            <p>Choose what you want to reason about first. Then the Boss will challenge each answer you give.</p>
+                        </div>
+                    </div>
+
+                    <article class="card chat-card">
+                        <div class="metric-row">
+                            <span>Boss health</span>
+                            <strong id="boss-health-value">100%</strong>
+                        </div>
+                        <div class="progress-bar danger" aria-label="Boss health">
+                            <span id="boss-health-bar" style="width: 100%;"></span>
+                        </div>
+
+                        <div class="boss-topic-setup card nested-card" id="boss-topic-setup">
+                            <p class="eyebrow">Step 1 — Topic</p>
+                            <label for="boss-topic">What should the debate be about?</label>
+                            <div class="input-row boss-topic-row">
+                                <input id="boss-topic" type="text" placeholder="e.g. whether recursion is always clearer than loops" autocomplete="off">
+                                <button class="primary-button" type="button" id="boss-start-duel">Start duel</button>
+                            </div>
+                            <button class="secondary-button" type="button" id="boss-change-topic" hidden>Change topic</button>
+                        </div>
+
+                        <div class="chat-window">
+                            <div class="chat-bubble question" id="boss-question">Pick a topic above. The Boss will argue with you Socratically on that subject.</div>
+                            <div class="chat-bubble answer" id="boss-feedback">After you start the duel, type your opening claim or answer here.</div>
+                        </div>
+
+                        <div class="input-row">
+                            <input id="boss-answer" type="text" placeholder="Your claim or response" disabled aria-disabled="true">
+                            <button class="primary-button" id="boss-submit" type="button" disabled>Submit</button>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="app-section" id="micro-quests-section" hidden>
+                    <div class="section-header">
+                        <div>
+                            <p class="eyebrow">Micro-Quests</p>
+                            <h2>Break work into smaller steps</h2>
+                            <p>Check off each task to update your completion progress. Optionally generate steps with the AI coach.</p>
+                        </div>
+                        <div class="section-actions micro-quest-actions">
+                            <input id="micro-topic" class="micro-topic-input" type="text" placeholder="Topic or goal (e.g. study for midterm)" aria-label="Topic for micro-quests">
+                            <button class="secondary-button" type="button" id="micro-generate" data-tooltip="Call neuro-adaptive API">Generate AI steps</button>
+                        </div>
+                    </div>
+
+                    <article class="card">
+                        <div class="metric-row">
+                            <span>Quest progress</span>
+                            <strong id="task-progress-value">0%</strong>
+                        </div>
+                        <div class="progress-bar" aria-label="Task progress">
+                            <span id="task-progress-bar" style="width: 0%;"></span>
+                        </div>
+
+                        <div class="task-list">
+                            <label><input class="quest-task" type="checkbox"> Define the key idea</label>
+                            <label><input class="quest-task" type="checkbox"> Review one example</label>
+                            <label><input class="quest-task" type="checkbox"> Solve a quick practice item</label>
+                            <label><input class="quest-task" type="checkbox"> Write a one-line summary</label>
+                        </div>
+
+                        <div class="inline-empty">
+                            <span></span>
+                            <p>No extra quests queued. Finish this sprint to generate another.</p>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="app-section" id="duo-section" hidden>
+                    <div class="section-header">
+                        <div>
+                            <p class="eyebrow">Duo Match</p>
+                            <h2>Find a compatible learning partner</h2>
+                            <p>Invite a real player to join your session, then answer rounds together to earn points.</p>
+                        </div>
+                        <div class="section-actions">
+                            <button class="primary-button" type="button" id="duo-find-match" data-tooltip="Uses duo-quest matchmaking API">Find matches</button>
+                        </div>
+                    </div>
+
+                    <article class="card" id="duo-join-card">
+                        <p class="eyebrow">Join a session</p>
+                        <div class="input-row">
+                            <input id="duo-session-id" type="text" placeholder="Paste session id (e.g. 7f3d...)">
+                            <button class="secondary-button" type="button" id="duo-join">Join</button>
+                        </div>
+                        <p class="muted small">Ask your friend for the session id shown after they invite you.</p>
+                    </article>
+
+                    <article class="card" id="duo-challenge-card" style="margin-top: 1rem;">
+                        <p class="eyebrow">Challenge a friend</p>
+                        <div class="input-row">
+                            <input id="duo-friend-id" type="text" placeholder="Enter friend's email">
+                            <button class="secondary-button" type="button" id="duo-challenge-friend">Challenge</button>
+                        </div>
+                        <p class="muted small">Create a direct duel session with a friend.</p>
+                    </article>
+
+                    <div class="user-grid" id="duo-user-grid">
+                        <article class="card user-card">
+                            <div class="user-card-top">
+                                <div class="avatar">AR</div>
+                                <div>
+                                    <h3>Aria</h3>
+                                    <p>Biology, quick recall, diagrams</p>
+                                </div>
+                                <span class="pill">92%</span>
+                            </div>
+                            <button class="secondary-button" type="button">Invite</button>
+                        </article>
+                        <article class="card user-card">
+                            <div class="user-card-top">
+                                <div class="avatar">RK</div>
+                                <div>
+                                    <h3>Rohan</h3>
+                                    <p>Logic, math drills, explanations</p>
+                                </div>
+                                <span class="pill">86%</span>
+                            </div>
+                            <button class="secondary-button" type="button">Invite</button>
+                        </article>
+                        <article class="card user-card">
+                            <div class="user-card-top">
+                                <div class="avatar">MI</div>
+                                <div>
+                                    <h3>Mira</h3>
+                                    <p>Storytelling, revision, planning</p>
+                                </div>
+                                <span class="pill">79%</span>
+                            </div>
+                            <button class="secondary-button" type="button">Invite</button>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    </div>
+
+    <div id="toasts" class="toast-stack" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
